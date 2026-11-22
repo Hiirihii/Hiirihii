@@ -15,10 +15,17 @@ I build full-stack web platforms (mostly Next.js + Supabase) and data/ML tooling
 | Data / ML | Python, LightGBM, NumPy, pandas, time-series feature engineering |
 | Tooling | Vitest, ESLint, GitHub Actions, Vercel, Nodemailer (SMTP) |
 
+## Featured showcases
+
+- **[Pesevä Platform](https://github.com/Hiirihii/peseva-platform-showcase)**: booking and operations platform for car-care providers
+- **[Autosnabb Platform](https://github.com/Hiirihii/autosnabb-platform-showcase)**: data-collection platform for robotics training videos
+
+The showcases are documentation-only; the source code is private. Much of the code in my projects is written by AI coding agents under my direction, and each showcase explains my role.
+
 ## Projects
 
 ### Pesevä Platform: car-care booking and operations platform
-[github.com/Hiirihii/peseva-platform](https://github.com/Hiirihii/peseva-platform) (private)
+Public showcase: [peseva-platform-showcase](https://github.com/Hiirihii/peseva-platform-showcase) · Source: [peseva-platform](https://github.com/Hiirihii/peseva-platform) (private)
 
 **Purpose.** A booking, calendar and operations platform built specifically for car-care service providers (not a generic CRM/ERP) and their customers. The MVP targets businesses in Finland.
 
@@ -37,7 +44,7 @@ I build full-stack web platforms (mostly Next.js + Supabase) and data/ML tooling
 ---
 
 ### Autosnabb Platform: data infrastructure for robotic car-interior cleaning
-[github.com/Hiirihii/autosnabb-platform](https://github.com/Hiirihii/autosnabb-platform) (private) · Public project overview: [github.com/Hiirihii/autosnabb](https://github.com/Hiirihii/autosnabb)
+Public showcase: [autosnabb-platform-showcase](https://github.com/Hiirihii/autosnabb-platform-showcase) · Company overview: [autosnabb](https://github.com/Hiirihii/autosnabb) · Source: [autosnabb-platform](https://github.com/Hiirihii/autosnabb-platform) (private)
 
 **Purpose.** A web platform for collecting first-person cleaning demonstration videos for embodied AI and Vision-Language-Action (VLA) research. It connects contributors (cleaners), admins and companies interested in the data.
 
