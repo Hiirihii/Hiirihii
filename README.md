@@ -1,49 +1,45 @@
 # Otto Liuhtonen
 
-Agentic AI engineer and entrepreneur based in Tampere, Finland. I build AI agents that do real business work: tool-using agents over MCP, retrieval over documents, structured and verifiable outputs, and the web products around them, from specification to deployment.
+Agentic AI engineer and entrepreneur based in Tampere, Finland. I build tool-using AI agents over MCP, with evidence checks and real-model evaluation, and the web products around them, from specification to deployment.
 
-## Agentic AI project
+## Project status key
 
-### Security Questionnaire Agent (live demo)
+- **Deployed**: running publicly and verified reachable.
+- **Functional prototype**: works end to end in my testing, not a verified production service.
+- **Experiment**: exploratory, incomplete or not published.
+- **Planned**: not built.
 
-An agent that drafts answers to customer security questionnaires from public documentation, cites its sources and says "insufficient evidence" instead of guessing.
+## Agentic AI
 
-- Custom tool-use loop over a **read-only MCP server**, Claude Sonnet 5.5, TypeScript
-- Citations are verified by the harness (a cited passage must have been retrieved in that run); execution limits, trace, daily budget cap
-- Evaluated with real model calls: 9 questions x 2 runs, manual grading, prompt-injection test (5/5 runs), about $0.03 per question. Known weaknesses are documented (small self-graded evaluation, label instability between runs)
+### Security Questionnaire Agent (deployed demo)
+
+Agentic RAG over a read-only MCP server: the model decides what to search, retrieval is keyword-based (SQLite FTS5/BM25), answers cite passages the harness has verified were retrieved, and missing evidence is reported as "insufficient evidence".
+
+- Custom tool loop (no agent framework), TypeScript, Claude Sonnet 5.5, execution limits and traces, API with daily budget cap
+- Evaluated with real model calls (9 questions, 4 runs across 2 rounds) with weaknesses documented: small self-graded set, unstable `scope` labels, unlabelled outside knowledge in some answers
+- Embeddings and vector search are not used and no comparison has been measured
 - Live demo: https://sqa.tekoalykehitys.fi
 - Showcase and evaluation: [security-questionnaire-agent-showcase](https://github.com/Hiirihii/security-questionnaire-agent-showcase)
 
-## End-to-end product delivery
+## Other projects
 
-| Project | What it shows | Showcase |
-| --- | --- | --- |
-| Pesevä Platform | Booking and operations platform for car-care providers: Supabase with RLS and RPC functions, audit trail, idempotent public REST API. 100+ commits, 15 migrations. No LLM features | [peseva-platform-showcase](https://github.com/Hiirihii/peseva-platform-showcase) |
-| Autosnabb Platform | Workflow for collecting robotics training videos: consent, token and PIN access, signed direct uploads, human review. Working internal MVP, no LLM features | [autosnabb-platform-showcase](https://github.com/Hiirihii/autosnabb-platform-showcase) |
+| Project | Status | Strengths shown | Showcase |
+| --- | --- | --- | --- |
+| Pesevä Platform | Functional prototype (MVP, in development) | Domain modelling for car-care providers; PostgreSQL with RLS and RPC functions; booking audit trail; idempotent public REST API | [peseva-platform-showcase](https://github.com/Hiirihii/peseva-platform-showcase) |
+| Autosnabb Platform | Functional prototype (internal MVP) | Consent, token and PIN access, signed direct uploads, human review workflow for video data | [autosnabb-platform-showcase](https://github.com/Hiirihii/autosnabb-platform-showcase) |
+| Tekoälykehitys.fi | Deployed website ([tekoalykehitys.fi](https://www.tekoalykehitys.fi)); source private | Website reachable. The source contains a project estimator (an LLM drafts a work plan, deterministic code calculates price and time); I did not verify the estimator live for this review. Not showcased publicly | none |
+| Electricity price forecasting | Experiment (local, unpublished) | Python/LightGBM day-ahead price model with data-availability cut-offs and leakage audits | none |
+| Knowledgebase AI | Experiment (frontend on mock data) | UI only. The RAG backend is **planned** and not built | none |
 
-Source code for these projects is private and available for technical review upon request.
-
-## Other work (private, not showcased)
-
-- **Tekoälykehitys.fi**: my AI-assisted software development business for Finnish SMEs. Includes an estimator where an LLM drafts a work plan and deterministic code, not the LLM, calculates price and delivery time.
-- **Electricity price forecasting** (Python, LightGBM): day-ahead price model with explicit data-availability cut-offs and automated look-ahead-leakage audits. Local project, not published.
-- **Knowledgebase AI**: a frontend prototype on mock data. The RAG backend (pgvector) is planned and **not** implemented.
-
-## Focus areas
-
-- **Agents and MCP**: tool-use loops, read-only tool design, structured output validation, execution limits, traces
-- **Retrieval**: SQLite FTS5/BM25 in production use; embeddings and hybrid retrieval are next steps, not yet built
-- **Evaluation and safety**: real-model evaluations with documented weaknesses, prompt-injection tests, evidence-bound answers
-- **Business process automation**: questionnaires, bookings, data-collection workflows, bookkeeping automation in my own company
-- **Stack**: TypeScript, Node.js, Next.js, Supabase/PostgreSQL, SQLite, Docker Compose, Anthropic API, Python
+Pesevä and Autosnabb contain no LLM features and are presented for product and engineering work, not as agent projects. Their source is private and available for technical review upon request.
 
 ## Background
 
-I run Fleetwash Oy, a vehicle and facility cleaning company in Tampere, and I have automated its bookkeeping myself. That is where the business-process focus comes from: I build tools for processes I have seen from the inside. I also run Tekoälykehitys, which builds custom software for small businesses.
+I run Fleetwash Oy, a vehicle and facility cleaning company in Tampere, and Tekoälykehitys, which builds custom software for small businesses. I build tools for processes I know from running a business.
 
 ## How I work with AI coding agents
 
-Most of my code is written by AI coding agents (Claude Code) under my direction, and I say so in each showcase. My part is the problem definition, architecture, safety rules, test and evaluation design, review and deployment. I work in written specifications, one milestone at a time, with type checks, tests and builds before something counts as done, and explicit approval for product and security decisions. Each showcase lists what is measured, what is not, and what is missing.
+Most of my code is written by AI coding agents (Claude Code) under my direction. My part is problem definition, architecture, safety rules, test and evaluation design, review and deployment. I work from written specifications in small milestones, with type checks, tests and builds before something counts as done, and I document what is measured and what is not.
 
 ## Earlier work
 
